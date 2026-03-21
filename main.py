@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
 from langchain_anthropic import ChatAnthropic
+from langchain_ollama import ChatOllama
 
 
 def main():
@@ -29,8 +30,11 @@ def main():
     )
 
     # llm = ChatOpenAI(temperature=0, model="gpt-5")
-    llm = ChatAnthropic(temperature=0, model="claude-sonnet-4-6")
-    # llm = ChatOpenAI(temperature=0, model="gpt-4o-mini")
+    # llm = ChatAnthropic(temperature=0, model="claude-sonnet-4-6")
+    # llm = ChatOpenAI(temperature=0, model="gpt-4o-mini") 
+    llm = ChatOllama(temperature=0, model="gemma3:270m")
+
+   
     chain = summary_prompt | llm
     response = chain.invoke(input={"information": information})
     print(response.content)
