@@ -34,7 +34,6 @@ def main():
     # llm = ChatOpenAI(temperature=0, model="gpt-4o-mini") 
     llm = ChatOllama(temperature=0, model="gemma3:270m")
 
-   
     chain = summary_prompt | llm
     response = chain.invoke(input={"information": information})
     print(response.content)
